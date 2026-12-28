@@ -31,6 +31,28 @@ jobs:
         with:
           node-version: 22
 
+      - name: Diagnose npm registry access
+        run: |
+          URL="https://code.amblelabs.dev/api/packages/amblelabs/npm/@amblelabs%2Flang"
+
+          echo "npm user agent:"
+          npm config get user-agent
+
+          echo "Testing with npm-like headers:"
+          curl -sS --compressed \
+            -A "$(npm config get user-agent)" \
+            -H "Accept: application/vnd.npm.install-v1+json, application/json" \
+            -D "$RUNNER_TEMP/headers.txt" \
+            -o "$RUNNER_TEMP/body.txt" \
+            -w "\nHTTP status: %{http_code}\n" \
+            "$URL"
+
+          echo "Response headers:"
+          cat "$RUNNER_TEMP/headers.txt"
+
+          echo "Response body:"
+          head -c 2000 "$RUNNER_TEMP/body.txt"
+
       - name: Install dependencies
         run: npm install
 
