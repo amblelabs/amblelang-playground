@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101114" />
+    <meta name="description" content="Try the Amblelang interpreter directly in your browser." />
+    <title>amblelang Playground</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Amblelang Playground home">
+          <span class="brand-mark">A<span>/</span></span>
+          <span class="brand-name">amble<span>lang</span></span>
+        </a>
+        <div class="topbar-center">
+          <span class="crumb">Playground</span>
+          <span class="topbar-dot">/</span>
+          <span class="topbar-subtitle">Run code in your browser</span>
+        </div>
+        <div class="topbar-right">
+          <span class="runtime-indicator"><span class="status-dot"></span> Browser runtime</span>
+          <a class="source-link" href="https://code.amblelabs.dev/amblelabs/amblelang" target="_blank" rel="noreferrer">Source <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <main class="main-layout">
+        <aside class="sidebar" aria-label="Examples">
+          <div class="sidebar-heading">
+            <span class="eyebrow">WORKSPACE</span>
+            <span class="sidebar-title">Examples</span>
+          </div>
+          <div id="examples" class="example-list"></div>
+          <div class="sidebar-bottom">
+            <div class="package-card">
+              <div class="package-icon">npm</div>
+              <div class="package-meta">
+                <strong>@amblelabs/amblelang</strong>
+                <span>Published interpreter package</span>
+              </div>
+              <span class="package-dot" aria-label="Package dependency"></span>
+            </div>
+            <p class="sidebar-note">Code runs locally in your browser. Nothing is sent to a server.</p>
+          </div>
+        </aside>
+
+        <section class="workspace" aria-label="Code playground">
+          <div class="workspace-heading">
+            <div class="file-tab"><span class="file-glyph">λ</span><span id="active-example-title">Getting started</span><span class="file-extension">.amble</span></div>
+            <div class="workspace-actions">
+              <button id="share-button" class="button button-quiet" type="button" title="Copy a link to this code"><span aria-hidden="true">↗</span> Share</button>
+              <button id="reset-button" class="button button-quiet" type="button" title="Restore this example">Reset</button>
+              <button id="run-button" class="button button-run" type="button"><span class="play-icon" aria-hidden="true">▶</span> Run <kbd>⌘ ↵</kbd></button>
+            </div>
+          </div>
+
+          <div class="editor-output-grid">
+            <section class="panel editor-panel" aria-label="Code editor">
+              <div class="panel-heading">
+                <div class="panel-label"><span class="panel-indicator editor-indicator"></span> EDITOR</div>
+                <span class="panel-hint">Amblelang</span>
+              </div>
+              <div class="editor-wrap">
+                <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+                <textarea id="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Amblelang source code" wrap="off"></textarea>
+              </div>
+              <div class="editor-footer">
+                <span id="editor-status">Ready</span>
+                <span><kbd>Tab</kbd> indent <span class="footer-separator">·</span> <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd> run</span>
+              </div>
+            </section>
+
+            <section class="panel output-panel" aria-label="Execution output">
+              <div class="panel-heading">
+                <div class="panel-label"><span class="panel-indicator output-indicator"></span> OUTPUT</div>
+                <div class="output-actions">
+                  <span id="run-status" class="run-status">Not run</span>
+                  <button id="clear-output-button" class="icon-button" type="button" title="Clear output" aria-label="Clear output">×</button>
+                </div>
+              </div>
+              <div id="output-content" class="output-content">
+                <div class="empty-output">
+                  <div class="terminal-symbol">›_</div>
+                  <strong>Nothing here yet</strong>
+                  <span>Run your code to see its output.</span>
+                </div>
+              </div>
+              <div class="output-footer">
+                <span id="execution-time">—</span>
+                <span id="result-kind">Awaiting execution</span>
+              </div>
+            </section>
+          </div>
+
+          <div class="bottom-bar">
+            <div class="bottom-left"><span class="bottom-status-dot"></span><span>Ready</span><span class="bottom-divider">|</span><span>Static site</span></div>
+            <div class="bottom-right"><span>Powered by the published <code>@amblelabs/amblelang</code> package</span></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
