@@ -1,4 +1,4 @@
-import * as Amblelang from '@amblelabs/amblelang';
+import * as Amblelang from '@amblelabs/lang';
 
 /**
  * The playground deliberately consumes the published TeaVM ESM package.
