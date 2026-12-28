@@ -13,7 +13,7 @@
     "node": ">=20.19.0"
   },
   "dependencies": {
-    "@amblelabs/lang": "latest"
+    "@amblelabs/lang": "0.0.0-SNAPSHOT"
   },
   "devDependencies": {
     "vite": "^7.0.0"
