@@ -31,21 +31,6 @@ jobs:
         with:
           node-version: 22
 
-      - name: Configure npm registry
-        run: |
-          npm config set \
-            "@amblelabs:registry" \
-            "https://code.amblelabs.dev/api/packages/amblelabs/npm/"
-
-      - name: Test package access
-        run: |
-          curl --path-as-is -i \
-            -A 'npm/10.9.9 node/v22.24.0 linux x64 workspaces/false' \
-            -H 'Accept: application/vnd.npm.install-v1+json, application/json' \
-            -H 'npm-command: view' \
-            'https://code.amblelabs.dev/api/packages/amblelabs/npm/@amblelabs%2flang'
-          npm view @amblelabs/lang version --loglevel verbose
-
       - name: Install dependencies
         run: npm install
 
