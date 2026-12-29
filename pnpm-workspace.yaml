@@ -1,0 +1,4 @@
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@amblelabs/lang@0.0.0-SNAPSHOT'

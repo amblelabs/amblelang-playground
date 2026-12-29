@@ -1,4 +1,4 @@
-import * as Amblelang from '@amblelabs/lang';
+import * as amblelang from '@amblelabs/lang';
 
 /**
  * The playground deliberately consumes the published TeaVM ESM package.
@@ -6,19 +6,19 @@ import * as Amblelang from '@amblelabs/lang';
  * Keeping this lookup here makes it straightforward to adapt if the public API is renamed.
  */
 function findEvaluator() {
-  if (typeof Amblelang.evaluate === 'function') {
-    return Amblelang.evaluate.bind(Amblelang);
+  if (typeof amblelang.evaluate === 'function') {
+    return amblelang.evaluate.bind(amblelang);
   }
 
-  const defaultExport = Amblelang.default;
+  const defaultExport = amblelang.default;
   if (defaultExport && typeof defaultExport.evaluate === 'function') {
     return defaultExport.evaluate.bind(defaultExport);
   }
 
-  const available = Object.keys(Amblelang).sort();
+  const available = Object.keys(amblelang).sort();
   const detail = available.length ? available.join(', ') : '(no exports found)';
   throw new Error(
-    `The installed @amblelabs/amblelang package does not expose evaluate(source). ` +
+    `The installed @amblelabs/lang package does not expose evaluate(source). ` +
     `Exports detected: ${detail}. Check the TeaVM @JSExport bridge in the published package.`
   );
 }
@@ -108,5 +108,5 @@ export async function execute(source) {
 }
 
 export function availableExports() {
-  return Object.keys(Amblelang).sort();
+  return Object.keys(amblelang).sort();
 }
