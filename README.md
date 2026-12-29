@@ -1,6 +1,8 @@
-# Amblelang Playground
+# amblelang Playground
 
-A static browser playground for the **published** `@amblelabs/amblelang` package. The interpreter is not copied into this project and is not reimplemented in JavaScript: Vite bundles the package installed from the Forgejo npm registry.
+Warning: at the moment this is full of slop!!
+
+A static browser playground for the **published** `@amblelabs/lang` package. The interpreter is not copied into this project and is not reimplemented in JavaScript: Vite bundles the package installed from the Forgejo npm registry.
 
 ## Requirements
 
